@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: gift-exchange
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: ./data
+      - key: ENTRY_PASSWORD
+        value: 龍煩好帥
+      - key: ADMIN_SECRET
+        generateValue: true

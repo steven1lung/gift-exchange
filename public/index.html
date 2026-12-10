@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注音交換所 — 簡約交換禮物</title>
+  <meta name="description" content="簡約黑白米色風格的交換禮物網站：填寫 NT$ 1,000 內的心願禮物，抽籤後只顯示注音線索，把猜禮物的驚喜留到最後一刻。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Entrance Password Gate -->
+  <div id="entry-gate" class="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-gate-title">
+    <div id="entry-gate-card" class="entry-gate-card">
+      <div class="brand-mark entry-gate-mark" aria-hidden="true">注</div>
+      <div class="entry-gate-eyebrow">Private Invitation</div>
+      <h1 id="entry-gate-title" class="entry-gate-title">注音交換所</h1>
+      <p class="entry-gate-desc">本活動僅限受邀朋友參加，請輸入通關密語進入。</p>
+
+      <form id="entry-gate-form" class="entry-gate-form" novalidate>
+        <label for="input-entry-password" class="sr-only">通關密語</label>
+        <input
+          id="input-entry-password"
+          type="text"
+          class="input entry-gate-input"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="請輸入通關密語"
+          required
+        />
+        <p id="entry-gate-error" class="field-warning" hidden></p>
+        <button id="btn-entry-submit" type="submit" class="btn-primary">進入活動</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="page-shell" class="page-shell" hidden>
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand" aria-label="注音交換所首頁">
+          <span class="brand-mark" aria-hidden="true">注</span>
+          <span class="brand-text">
+            <span class="brand-name">注音交換所</span>
+            <span class="brand-en">Gift Exchange</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <span id="status-tag" class="status-tag" data-status="open">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-tag-text">許願募集中</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+      <!-- Editorial Hero -->
+      <section class="hero" aria-labelledby="event-title">
+        <div class="hero-meta">
+          <span id="meta-budget">預算上限 NT$ 1,000</span>
+          <span class="meta-divider" aria-hidden="true">/</span>
+          <span id="meta-count">0 位朋友已許願</span>
+          <span id="meta-date-wrap" hidden>
+            <span class="meta-divider" aria-hidden="true">/</span>
+            <span id="meta-date"></span>
+          </span>
+        </div>
+
+        <h1 id="event-title" class="hero-title">年末交換禮物</h1>
+        <p id="event-subtitle" class="hero-subtitle">
+          填寫預算 NT$ 1,000 內的心願，只留下注音線索給抽到你的朋友猜
+        </p>
+
+        <!-- Rule Specimen Strip -->
+        <div class="specimen-strip" aria-label="玩法範例：藍牙喇叭只會顯示 ㄌㄧㄌㄅ">
+          <div class="specimen-side">
+            <span class="specimen-label">許願禮物</span>
+            <span class="specimen-secret">
+              藍牙喇叭
+              <span class="specimen-lock">保密</span>
+            </span>
+          </div>
+          <span class="specimen-arrow" aria-hidden="true">→</span>
+          <div class="specimen-side">
+            <span class="specimen-label">抽到者只看得到</span>
+            <span class="specimen-tiles" aria-label="注音提示 ㄌㄧㄌㄅ">
+              <span class="bopomofo-tile bopomofo-tile--sm">ㄌ</span>
+              <span class="bopomofo-tile bopomofo-tile--sm">ㄧ</span>
+              <span class="bopomofo-tile bopomofo-tile--sm">ㄌ</span>
+              <span class="bopomofo-tile bopomofo-tile--sm">ㄅ</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigation Tabs -->
+      <nav class="tabs" role="tablist" aria-label="主要功能切換">
+        <button id="tab-wish" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-wish">
+          <span class="tab-index">01</span>
+          <span>填寫願望</span>
+          <span id="tab-wish-count" class="tab-count">0</span>
+        </button>
+        <button id="tab-draw" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-draw">
+          <span class="tab-index">02</span>
+          <span>查看抽籤</span>
+        </button>
+        <button id="tab-reveal" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-reveal" hidden>
+          <span class="tab-index">03</span>
+          <span>派對揭曉</span>
+        </button>
+      </nav>
+
+      <!-- Panel 01: Submit Wish -->
+      <section id="panel-wish" role="tabpanel" aria-labelledby="tab-wish">
+        <!-- Open Phase: Form -->
+        <div id="wish-form-card" class="card">
+          <div class="section-header">
+            <h2 class="section-title">留下你的禮物線索</h2>
+            <p class="section-hint">免密碼，輸入名字即可填寫</p>
+          </div>
+
+          <form id="wish-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="input-name" class="field-label">
+                <span>你的名字</span>
+                <span class="label-tag">必填・抽籤查詢用</span>
+              </label>
+              <input
+                id="input-name"
+                name="name"
+                type="text"
+                class="input"
+                maxlength="30"
+                autocomplete="name"
+                placeholder="輸入大家平常叫你的名字（例：小明）"
+                required
+              />
+              <p id="duplicate-name-notice" class="field-notice" hidden>
+                此名字已在名單中，送出後將會更新你原本填寫的心願。
+              </p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="input-gift" class="field-label">
+                  <span>心願禮物名稱</span>
+                  <span class="label-tag">完全保密</span>
+                </label>
+                <input
+                  id="input-gift"
+                  name="giftName"
+                  type="text"
+                  class="input"
+                  maxlength="80"
+                  placeholder="例：藍牙喇叭、香氛蠟燭"
+                  required
+                />
+                <p class="field-help">不會顯示給抽到你的人，只留到派對揭曉對答案。</p>
+              </div>
+
+              <div class="field">
+                <label for="input-price" class="field-label">
+                  <span>預估價格</span>
+                  <span class="label-tag">選填</span>
+                </label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix" aria-hidden="true">NT$</span>
+                  <input
+                    id="input-price"
+                    name="estimatedPrice"
+                    type="number"
+                    min="1"
+                    max="1000"
+                    step="1"
+                    inputmode="numeric"
+                    class="input"
+                    placeholder="890"
+                  />
+                  <span id="price-limit-suffix" class="input-suffix">上限 1,000</span>
+                </div>
+                <p id="price-error" class="field-warning" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="input-bopomofo" class="field-label">
+                <span>禮物注音提示</span>
+                <span class="label-tag">必填・對方只會看到這欄</span>
+              </label>
+              <input
+                id="input-bopomofo"
+                name="bopomofo"
+                type="text"
+                class="input"
+                maxlength="40"
+                placeholder="輸入每個字的注音首碼（例：ㄌㄧㄌㄅ）"
+                required
+              />
+              <p id="bopomofo-error" class="field-warning" hidden></p>
+
+              <!-- Live Tile Preview -->
+              <div class="clue-preview-box" aria-live="polite">
+                <div id="clue-preview-tiles" class="clue-preview-tiles">
+                  <span class="clue-preview-empty">輸入注音後，這裡會即時預覽對方看到的卡片樣式</span>
+                </div>
+                <span id="clue-preview-meta" class="clue-preview-meta"></span>
+              </div>
+
+              <div class="keypad-toggle-row">
+                <p class="field-help">小提示：只打每字第一個注音（藍牙喇叭 → ㄌㄧㄌㄅ）</p>
+                <button id="btn-toggle-keypad" type="button" class="btn-link" aria-expanded="false" aria-controls="bopomofo-keypad">
+                  開啟注音快選鍵盤
+                </button>
+              </div>
+
+              <!-- Collapsible Bopomofo Keypad -->
+              <div id="bopomofo-keypad" class="bopomofo-keypad" hidden>
+                <div class="keypad-group">
+                  <div class="keypad-group-label">聲母</div>
+                  <div id="keypad-initials" class="keypad-keys"></div>
+                </div>
+                <div class="keypad-group">
+                  <div class="keypad-group-label">介音・韻母</div>
+                  <div id="keypad-finals" class="keypad-keys"></div>
+                </div>
+                <div class="keypad-group">
+                  <div class="keypad-keys">
+                    <button type="button" class="key-btn key-btn--action" data-key-action="space">空白間隔</button>
+                    <button type="button" class="key-btn key-btn--action" data-key-action="backspace">刪除一字</button>
+                    <button type="button" class="key-btn key-btn--action" data-key-action="clear">清空</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="input-notes" class="field-label">
+                <span>補充備註</span>
+                <span class="label-tag">選填・會顯示給送禮人</span>
+              </label>
+              <textarea
+                id="input-notes"
+                name="notes"
+                class="textarea"
+                maxlength="200"
+                placeholder="可填尺寸、顏色偏好、或避雷事項（例：喜歡黑白米色系、不要食物、對香味敏感）"
+              ></textarea>
+            </div>
+
+            <button id="btn-submit-wish" type="submit" class="btn-primary">送出我的願望</button>
+          </form>
+        </div>
+
+        <!-- Receipt State (after submission) -->
+        <div id="wish-receipt" class="receipt-card" hidden>
+          <div class="receipt-badge" aria-hidden="true">✓</div>
+          <h2 id="receipt-title" class="receipt-title">已收到你的願望</h2>
+          <p id="receipt-desc" class="receipt-desc">禮物原名已保密收藏，抽到你的人只會看到以下注音線索：</p>
+          <div id="receipt-tiles" class="receipt-tiles"></div>
+          <div class="btn-row" style="justify-content: center;">
+            <button id="btn-copy-link-receipt" type="button" class="btn-secondary">複製活動連結傳給朋友</button>
+            <button id="btn-new-wish" type="button" class="btn-secondary">返回修改或新增下一位</button>
+          </div>
+        </div>
+
+        <!-- Locked State (when drawn/revealed) -->
+        <div id="wish-locked-card" class="card state-card" hidden>
+          <div class="state-icon" aria-hidden="true">封</div>
+          <h2 class="state-title">許願已截止並完成配對</h2>
+          <p class="state-desc">目前已經完成抽籤，無法再修改或新增願望。快去看看你抽到誰的注音線索吧！</p>
+          <button id="btn-go-draw" type="button" class="btn-primary" style="max-width: 280px;">前往查看我的抽籤結果</button>
+        </div>
+
+        <!-- Participant Roster (names only, zero spoilers) -->
+        <div class="card-subtle">
+          <div class="section-header" style="margin-bottom: 12px;">
+            <h3 class="section-title" style="font-size: 0.96rem;">已加入的朋友</h3>
+            <span id="roster-count-label" class="section-hint">0 位</span>
+          </div>
+          <div id="roster-chips" class="roster-chips"></div>
+          <p id="roster-empty" class="empty-note">還沒有人填寫，成為第一位許願的朋友吧！</p>
+        </div>
+      </section>
+
+      <!-- Panel 02: Check My Draw -->
+      <section id="panel-draw" role="tabpanel" aria-labelledby="tab-draw" hidden>
+        <!-- Waiting State (open phase) -->
+        <div id="draw-waiting-card" class="card state-card">
+          <div class="state-icon" aria-hidden="true">待</div>
+          <h2 class="state-title">等待大家許願到齊</h2>
+          <p id="draw-waiting-desc" class="state-desc">
+            目前已有 0 位朋友完成填寫。等大家都填完並完成抽籤後，就會開放回來揭曉你的送禮對象。
+          </p>
+          <button id="btn-back-to-wish" type="button" class="btn-secondary">先去填寫我的願望</button>
+        </div>
+
+        <!-- Lookup Card (drawn / revealed phase) -->
+        <div id="draw-lookup-wrap" hidden>
+          <div class="card">
+            <div class="section-header">
+              <h2 class="section-title">你是哪一位？</h2>
+              <p class="section-hint">請只查詢自己的名字</p>
+            </div>
+
+            <div id="draw-name-chips" class="selector-chips" aria-label="參加者快速選擇"></div>
+
+            <form id="draw-lookup-form" class="form-grid" style="gap: 14px;" novalidate>
+              <div class="field">
+                <label for="input-lookup-name" class="sr-only">輸入你的名字</label>
+                <input
+                  id="input-lookup-name"
+                  type="text"
+                  class="input"
+                  placeholder="點選上方名字，或直接輸入你的名字"
+                  required
+                />
+              </div>
+              <button id="btn-lookup-draw" type="submit" class="btn-primary">拆開我的交換籤紙</button>
+            </form>
+          </div>
+
+          <!-- Revealed Envelope Card -->
+          <article id="envelope-card" class="envelope-card" hidden aria-live="polite">
+            <div class="envelope-header">
+              <span id="envelope-giver" class="envelope-eyebrow">FOR YOU</span>
+              <span id="envelope-budget" class="envelope-budget">預算 NT$ 1,000 內</span>
+            </div>
+
+            <div id="envelope-body" class="envelope-body">
+              <div id="shield-overlay" class="shield-overlay" hidden>
+                <p style="margin: 0; font-size: 0.88rem; color: var(--ink-soft);">畫面已遮蔽，防止旁人偷看</p>
+                <button id="btn-unshield" type="button" class="btn-secondary">點擊重新顯示</button>
+              </div>
+
+              <div class="envelope-secret-content">
+                <div class="recipient-label">你要準備禮物送給</div>
+                <h3 id="envelope-recipient" class="recipient-name">—</h3>
+
+                <div class="clue-stage">
+                  <div class="clue-stage-label">禮物注音線索</div>
+                  <div id="envelope-tiles" class="clue-stage-tiles"></div>
+                  <div class="clue-stage-foot">
+                    <span id="envelope-clue-count"></span>
+                    <button id="btn-copy-clue" type="button" class="btn-link">複製注音</button>
+                  </div>
+                </div>
+
+                <div id="envelope-notes-block" class="notes-block" hidden>
+                  <div class="notes-block-title">對方的小提醒・備註</div>
+                  <p id="envelope-notes-text" class="notes-block-text"></p>
+                </div>
+
+                <div id="envelope-revealed-box" class="revealed-answer-box" hidden>
+                  <div class="revealed-answer-label">派對日揭曉・對方原本許願的禮物</div>
+                  <div id="envelope-revealed-gift" class="revealed-answer-gift"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="envelope-footer">
+              <button id="btn-toggle-shield" type="button" class="btn-secondary">暫時遮蔽（防偷看）</button>
+              <button id="btn-clear-lookup" type="button" class="btn-link">收起籤紙</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Panel 03: Party-Day Full Reveal -->
+      <section id="panel-reveal" role="tabpanel" aria-labelledby="tab-reveal" hidden>
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="section-header" style="margin-bottom: 6px;">
+            <h2 class="section-title">派對日解答總覽</h2>
+            <span id="reveal-count" class="section-hint"></span>
+          </div>
+          <p class="section-hint">看看大家當初收到的注音線索，跟對方真正許願的禮物差多少！</p>
+        </div>
+        <div id="reveal-list" class="reveal-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      注音交換所 · 簡約黑白米色交換禮物系統
+    </footer>
+  </div>
+
+  <!-- Toast Region -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
