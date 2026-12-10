@@ -1,4 +1,4 @@
-# 注音交換所 — 簡約黑白米色交換禮物網站
+# 禮物交換爽爽局 — 簡約黑白米色交換禮物網站
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/steven1lung/gift-exchange)
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>注音交換所 — 簡約交換禮物</title>
+  <title>禮物交換爽爽局 — 簡約交換禮物</title>
   <meta name="description" content="簡約黑白米色風格的交換禮物網站：填寫 NT$ 1,000 內的心願禮物，抽籤後只顯示注音線索，把猜禮物的驚喜留到最後一刻。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,9 +14,9 @@
   <!-- Entrance Password Gate -->
   <div id="entry-gate" class="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-gate-title">
     <div id="entry-gate-card" class="entry-gate-card">
-      <div class="brand-mark entry-gate-mark" aria-hidden="true">注</div>
+      <div class="brand-mark entry-gate-mark" aria-hidden="true">禮</div>
       <div class="entry-gate-eyebrow">Private Invitation</div>
-      <h1 id="entry-gate-title" class="entry-gate-title">注音交換所</h1>
+      <h1 id="entry-gate-title" class="entry-gate-title">禮物交換爽爽局</h1>
       <p class="entry-gate-desc">本活動僅限受邀朋友參加，請輸入通關密語進入。</p>
 
       <form id="entry-gate-form" class="entry-gate-form" novalidate>
@@ -37,19 +37,206 @@
     </div>
   </div>
 
+  <!-- Onboarding Animated Tutorial Card Deck -->
+  <div id="tutorial-overlay" class="tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorial-heading" hidden>
+    <div class="tutorial-shell">
+      <div class="tutorial-topbar">
+        <div class="tutorial-brand">
+          <span class="brand-mark tutorial-brand-mark" aria-hidden="true">禮</span>
+          <span id="tutorial-heading" class="tutorial-brand-label">禮物交換爽爽局 · 玩法指南</span>
+        </div>
+        <button id="btn-tutorial-skip" type="button" class="tutorial-skip-btn">略過教學</button>
+      </div>
+
+      <!-- Progress Stepper -->
+      <div class="tutorial-progress" role="tablist" aria-label="教學步驟">
+        <button type="button" class="tutorial-step-pill is-active" data-tutorial-goto="0" role="tab" aria-selected="true">
+          <span class="tutorial-step-num">01</span>
+          <span class="tutorial-step-bar"></span>
+        </button>
+        <button type="button" class="tutorial-step-pill" data-tutorial-goto="1" role="tab" aria-selected="false">
+          <span class="tutorial-step-num">02</span>
+          <span class="tutorial-step-bar"></span>
+        </button>
+        <button type="button" class="tutorial-step-pill" data-tutorial-goto="2" role="tab" aria-selected="false">
+          <span class="tutorial-step-num">03</span>
+          <span class="tutorial-step-bar"></span>
+        </button>
+        <button type="button" class="tutorial-step-pill" data-tutorial-goto="3" role="tab" aria-selected="false">
+          <span class="tutorial-step-num">04</span>
+          <span class="tutorial-step-bar"></span>
+        </button>
+      </div>
+
+      <!-- Stacked Animated Card Deck -->
+      <div id="tutorial-deck" class="tutorial-deck" aria-live="polite">
+        <div class="tutorial-deck-ghost tutorial-deck-ghost--back" aria-hidden="true"></div>
+        <div class="tutorial-deck-ghost tutorial-deck-ghost--mid" aria-hidden="true"></div>
+
+        <!-- Card 01: Secret Wish -->
+        <article class="tutorial-card is-active" data-tutorial-step="0">
+          <div class="tutorial-stage stage-wish" aria-hidden="true">
+            <div class="mini-wish-slip">
+              <div class="mini-slip-top">
+                <span class="mini-slip-label">WISH CARD</span>
+                <span class="mini-budget-badge">NT$ 1,000 內</span>
+              </div>
+              <div class="mini-gift-row">
+                <span class="mini-gift-text">藍牙喇叭</span>
+                <span class="mini-secret-veil">
+                  <span class="mini-lock-dot"></span>
+                  <span>完全保密</span>
+                </span>
+              </div>
+              <div class="mini-slip-lines">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <div class="tutorial-card-body">
+            <div class="tutorial-card-eyebrow">STEP 01 / 04 · 許下心願</div>
+            <h2 class="tutorial-card-title">寫下 NT$ 1,000 內的心願禮物</h2>
+            <p class="tutorial-card-desc">
+              輸入你的名字和想要的禮物名稱。真實禮物名稱會被系統嚴格上鎖，抽到你的朋友完全看不到！
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 02: Bopomofo Clue -->
+        <article class="tutorial-card" data-tutorial-step="1">
+          <div class="tutorial-stage stage-bopomofo" aria-hidden="true">
+            <div class="morph-demo">
+              <div class="morph-pair" style="--i: 0">
+                <span class="morph-han">藍</span>
+                <span class="morph-arrow">↓</span>
+                <span class="morph-tile">ㄌ</span>
+              </div>
+              <div class="morph-pair" style="--i: 1">
+                <span class="morph-han">牙</span>
+                <span class="morph-arrow">↓</span>
+                <span class="morph-tile">ㄧ</span>
+              </div>
+              <div class="morph-pair" style="--i: 2">
+                <span class="morph-han">喇</span>
+                <span class="morph-arrow">↓</span>
+                <span class="morph-tile">ㄌ</span>
+              </div>
+              <div class="morph-pair" style="--i: 3">
+                <span class="morph-han">叭</span>
+                <span class="morph-arrow">↓</span>
+                <span class="morph-tile">ㄅ</span>
+              </div>
+            </div>
+            <div class="morph-caption">只留每字第一個注音・禁止中文字破梗</div>
+          </div>
+          <div class="tutorial-card-body">
+            <div class="tutorial-card-eyebrow">STEP 02 / 04 · 注音暗號</div>
+            <h2 class="tutorial-card-title">把禮物變成注音首碼線索</h2>
+            <p class="tutorial-card-desc">
+              把心願轉成每字的注音首碼（例：藍牙喇叭 → ㄌㄧㄌㄅ），也可補一點風格或顏色備註增加解謎樂趣。
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 03: Secret Draw -->
+        <article class="tutorial-card" data-tutorial-step="2">
+          <div class="tutorial-stage stage-draw" aria-hidden="true">
+            <div class="shuffle-scene">
+              <div class="shuffle-card shuffle-card--left">A</div>
+              <div class="shuffle-card shuffle-card--right">B</div>
+              <div class="shuffle-envelope">
+                <div class="shuffle-env-head">
+                  <span class="shuffle-env-tag">SECRET MISSION</span>
+                  <span class="shuffle-env-target">給 小明</span>
+                </div>
+                <div class="shuffle-env-tiles">
+                  <span>ㄒ</span>
+                  <span>ㄈ</span>
+                  <span>ㄌ</span>
+                  <span>ㄓ</span>
+                </div>
+                <div class="shuffle-env-foot">猜猜這是什麼？</div>
+              </div>
+            </div>
+          </div>
+          <div class="tutorial-card-body">
+            <div class="tutorial-card-eyebrow">STEP 03 / 04 · 隨機配對</div>
+            <h2 class="tutorial-card-title">全體填完後抽籤，只看注音猜禮物</h2>
+            <p class="tutorial-card-desc">
+              等所有人都填好並完成抽籤，回來點「查看抽籤」輸入名字，只會看到對方的注音提示——發揮想像力買禮物吧！
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 04: Party Reveal -->
+        <article class="tutorial-card" data-tutorial-step="3">
+          <div class="tutorial-stage stage-reveal" aria-hidden="true">
+            <div class="reveal-demo">
+              <div class="reveal-demo-clue">
+                <span class="reveal-demo-label">收到的注音</span>
+                <div class="reveal-demo-tiles">
+                  <span>ㄌ</span><span>ㄧ</span><span>ㄌ</span><span>ㄅ</span>
+                </div>
+              </div>
+              <div class="reveal-demo-flip">
+                <div class="reveal-flip-inner">
+                  <div class="reveal-flip-face reveal-flip-front">
+                    <span class="reveal-q-mark">? ? ?</span>
+                    <span class="reveal-q-sub">派對當天揭曉</span>
+                  </div>
+                  <div class="reveal-flip-face reveal-flip-back">
+                    <span class="reveal-ans-tag">真實心願</span>
+                    <span class="reveal-ans-text">藍牙喇叭</span>
+                  </div>
+                </div>
+              </div>
+              <span class="reveal-spark reveal-spark--1">✦</span>
+              <span class="reveal-spark reveal-spark--2">✧</span>
+              <span class="reveal-spark reveal-spark--3">✦</span>
+            </div>
+          </div>
+          <div class="tutorial-card-body">
+            <div class="tutorial-card-eyebrow">STEP 04 / 04 · 派對揭曉</div>
+            <h2 class="tutorial-card-title">現場開箱對答案，笑翻全場！</h2>
+            <p class="tutorial-card-desc">
+              交換禮物當天公開所有人當初寫的真實願望，看看大家靠注音腦補出來的禮物到底有多神準（還是完全買歪）。
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Deck Navigation Controls -->
+      <div class="tutorial-footer">
+        <button id="btn-tutorial-prev" type="button" class="btn-secondary tutorial-nav-btn" disabled>
+          ← 上一張
+        </button>
+        <span id="tutorial-counter" class="tutorial-counter">01 / 04</span>
+        <button id="btn-tutorial-next" type="button" class="btn-primary tutorial-nav-btn">
+          下一張 →
+        </button>
+      </div>
+      <p class="tutorial-hint">可點擊按鈕、左右滑動或使用鍵盤方向鍵切換卡片</p>
+    </div>
+  </div>
+
   <div id="page-shell" class="page-shell" hidden>
     <!-- Top Bar -->
     <header class="topbar">
       <div class="topbar-inner">
-        <a href="/" class="brand" aria-label="注音交換所首頁">
-          <span class="brand-mark" aria-hidden="true">注</span>
+        <a href="/" class="brand" aria-label="禮物交換爽爽局首頁">
+          <span class="brand-mark" aria-hidden="true">禮</span>
           <span class="brand-text">
-            <span class="brand-name">注音交換所</span>
+            <span class="brand-name">禮物交換爽爽局</span>
             <span class="brand-en">Gift Exchange</span>
           </span>
         </a>
 
         <div class="topbar-actions">
+          <button id="btn-open-tutorial" type="button" class="btn-guide" aria-label="開啟玩法教學卡片">
+            <span class="btn-guide-icon" aria-hidden="true">?</span>
+            <span>玩法教學</span>
+          </button>
           <span id="status-tag" class="status-tag" data-status="open">
             <span class="status-dot" aria-hidden="true"></span>
             <span id="status-tag-text">許願募集中</span>
@@ -385,7 +572,7 @@
     </main>
 
     <footer class="footer">
-      注音交換所 · 簡約黑白米色交換禮物系統
+      禮物交換爽爽局 · 簡約黑白米色交換禮物系統
     </footer>
   </div>
 

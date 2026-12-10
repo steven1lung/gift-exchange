@@ -1,5 +1,5 @@
 /* ==========================================================================
-   注音交換所 — Client Application
+   禮物交換爽爽局 — Client Application
    ========================================================================== */
 
 const CJK_REGEX = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
@@ -24,6 +24,10 @@ const appState = {
   entryUnlocked: false,
   lastLookup: null,
   shielded: false,
+  tutorialOpen: false,
+  tutorialStep: 0,
+  tutorialAnimating: false,
+  tutorialFromEntry: false,
 };
 
 // DOM References
@@ -35,6 +39,17 @@ const el = {
   entryGateError: document.getElementById('entry-gate-error'),
   btnEntrySubmit: document.getElementById('btn-entry-submit'),
   pageShell: document.getElementById('page-shell'),
+
+  // Onboarding Tutorial Deck
+  tutorialOverlay: document.getElementById('tutorial-overlay'),
+  tutorialDeck: document.getElementById('tutorial-deck'),
+  tutorialCards: Array.from(document.querySelectorAll('.tutorial-card')),
+  tutorialStepPills: Array.from(document.querySelectorAll('.tutorial-step-pill')),
+  tutorialCounter: document.getElementById('tutorial-counter'),
+  btnTutorialPrev: document.getElementById('btn-tutorial-prev'),
+  btnTutorialNext: document.getElementById('btn-tutorial-next'),
+  btnTutorialSkip: document.getElementById('btn-tutorial-skip'),
+  btnOpenTutorial: document.getElementById('btn-open-tutorial'),
 
   statusTag: document.getElementById('status-tag'),
   statusTagText: document.getElementById('status-tag-text'),
@@ -364,7 +379,7 @@ function renderAll() {
   if (!event) return;
 
   // Document & Hero
-  document.title = `${event.title} — 注音交換所`;
+  document.title = `${event.title} — 禮物交換爽爽局`;
   el.eventTitle.textContent = event.title;
   el.eventSubtitle.textContent = event.subtitle || `預算上限 ${formatMoney(event.budgetLimit)}`;
   el.metaBudget.textContent = `預算上限 ${formatMoney(event.budgetLimit)}`;
@@ -461,13 +476,138 @@ function renderAll() {
 }
 
 /* ==========================================================================
+   Onboarding Animated Tutorial Card Deck
+   ========================================================================== */
+
+const TUTORIAL_SEEN_KEY = 'gift_exchange_tutorial_seen_v1';
+let tutorialAnimTimer = null;
+let tutorialCloseTimer = null;
+
+function syncTutorialChrome(stepIndex) {
+  const total = el.tutorialCards.length;
+  el.tutorialDeck.dataset.step = String(stepIndex);
+  el.tutorialCounter.textContent = `${String(stepIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  el.btnTutorialPrev.disabled = stepIndex === 0;
+
+  const isLast = stepIndex === total - 1;
+  if (isLast) {
+    const isOpen = !appState.event || appState.event.status === 'open';
+    el.btnTutorialNext.textContent = isOpen ? '懂了，開始許願 →' : '懂了，前往查看 →';
+  } else {
+    el.btnTutorialNext.textContent = '下一張 →';
+  }
+
+  el.tutorialStepPills.forEach((pill, idx) => {
+    pill.classList.toggle('is-active', idx === stepIndex);
+    pill.classList.toggle('is-done', idx < stepIndex);
+    pill.setAttribute('aria-selected', idx === stepIndex ? 'true' : 'false');
+  });
+}
+
+function clearTutorialAnimClasses() {
+  el.tutorialCards.forEach((card) => {
+    card.classList.remove('anim-enter-next', 'anim-exit-next', 'anim-enter-prev', 'anim-exit-prev');
+  });
+}
+
+function openTutorial({ fromEntry = false } = {}) {
+  if (!el.tutorialOverlay || el.tutorialCards.length === 0) return;
+
+  if (tutorialCloseTimer) {
+    clearTimeout(tutorialCloseTimer);
+    tutorialCloseTimer = null;
+  }
+  if (tutorialAnimTimer) {
+    clearTimeout(tutorialAnimTimer);
+    tutorialAnimTimer = null;
+  }
+
+  appState.tutorialOpen = true;
+  appState.tutorialStep = 0;
+  appState.tutorialAnimating = false;
+  appState.tutorialFromEntry = fromEntry;
+
+  clearTutorialAnimClasses();
+  el.tutorialCards.forEach((card, idx) => {
+    card.classList.toggle('is-active', idx === 0);
+  });
+
+  syncTutorialChrome(0);
+  el.tutorialOverlay.classList.remove('is-closing');
+  el.tutorialOverlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+
+  setTimeout(() => el.btnTutorialNext?.focus(), 80);
+}
+
+function goToTutorialStep(targetIndex) {
+  const total = el.tutorialCards.length;
+  if (!appState.tutorialOpen || appState.tutorialAnimating) return;
+
+  const clamped = Math.max(0, Math.min(total - 1, targetIndex));
+  const current = appState.tutorialStep;
+  if (clamped === current) return;
+
+  const goingNext = clamped > current;
+  const currentCard = el.tutorialCards[current];
+  const nextCard = el.tutorialCards[clamped];
+
+  appState.tutorialAnimating = true;
+  appState.tutorialStep = clamped;
+  syncTutorialChrome(clamped);
+
+  clearTutorialAnimClasses();
+  currentCard.classList.remove('is-active');
+  currentCard.classList.add(goingNext ? 'anim-exit-next' : 'anim-exit-prev');
+  nextCard.classList.add('is-active', goingNext ? 'anim-enter-next' : 'anim-enter-prev');
+
+  tutorialAnimTimer = setTimeout(() => {
+    clearTutorialAnimClasses();
+    el.tutorialCards.forEach((card, idx) => {
+      card.classList.toggle('is-active', idx === appState.tutorialStep);
+    });
+    appState.tutorialAnimating = false;
+    tutorialAnimTimer = null;
+  }, 440);
+}
+
+function closeTutorial() {
+  if (!appState.tutorialOpen) return;
+
+  localStorage.setItem(TUTORIAL_SEEN_KEY, '1');
+  const fromEntry = appState.tutorialFromEntry;
+  appState.tutorialOpen = false;
+  appState.tutorialAnimating = false;
+  appState.tutorialFromEntry = false;
+
+  if (tutorialAnimTimer) {
+    clearTimeout(tutorialAnimTimer);
+    tutorialAnimTimer = null;
+  }
+
+  el.tutorialOverlay.classList.add('is-closing');
+  tutorialCloseTimer = setTimeout(() => {
+    el.tutorialOverlay.hidden = true;
+    el.tutorialOverlay.classList.remove('is-closing');
+    document.body.style.overflow = '';
+    tutorialCloseTimer = null;
+    if (fromEntry) {
+      showToast('歡迎進入禮物交換爽爽局！');
+    }
+  }, 260);
+}
+
+/* ==========================================================================
    Entrance Gate & Data Fetching
    ========================================================================== */
 
 function lockEntryGate() {
   appState.entryUnlocked = false;
   appState.entryToken = '';
+  appState.tutorialOpen = false;
   localStorage.removeItem('entry_token');
+  el.tutorialOverlay.hidden = true;
+  document.body.style.overflow = '';
   el.pageShell.hidden = true;
   el.entryGate.hidden = false;
   setTimeout(() => el.inputEntryPassword?.focus(), 60);
@@ -500,8 +640,8 @@ async function handleEntrySubmit(e) {
     localStorage.setItem('entry_token', data.token);
     el.inputEntryPassword.value = '';
     unlockEntryGate();
-    await fetchState();
-    showToast('歡迎進入注音交換所！');
+    await fetchState({ skipAutoTutorial: true });
+    openTutorial({ fromEntry: true });
   } catch (err) {
     el.entryGateError.textContent = err.message || '通關密語不正確，請再試一次';
     el.entryGateError.hidden = false;
@@ -514,7 +654,7 @@ async function handleEntrySubmit(e) {
   }
 }
 
-async function fetchState() {
+async function fetchState({ skipAutoTutorial = false } = {}) {
   if (!appState.entryToken) {
     lockEntryGate();
     return;
@@ -525,6 +665,9 @@ async function fetchState() {
     appState.participants = data.participants || [];
     unlockEntryGate();
     renderAll();
+    if (!skipAutoTutorial && !appState.tutorialOpen && !localStorage.getItem(TUTORIAL_SEEN_KEY)) {
+      openTutorial({ fromEntry: false });
+    }
   } catch (err) {
     if (err.code === 'ENTRY_REQUIRED') return;
     showToast(err.message || '無法連線至伺服器', 'error');
@@ -730,6 +873,75 @@ function bindEvents() {
   el.entryGateForm.addEventListener('submit', handleEntrySubmit);
   el.inputEntryPassword.addEventListener('input', () => {
     el.entryGateError.hidden = true;
+  });
+
+  // Onboarding animated tutorial deck
+  el.btnOpenTutorial?.addEventListener('click', () => openTutorial({ fromEntry: false }));
+  el.btnTutorialSkip?.addEventListener('click', closeTutorial);
+  el.btnTutorialPrev?.addEventListener('click', () => goToTutorialStep(appState.tutorialStep - 1));
+  el.btnTutorialNext?.addEventListener('click', () => {
+    if (appState.tutorialStep >= el.tutorialCards.length - 1) {
+      closeTutorial();
+    } else {
+      goToTutorialStep(appState.tutorialStep + 1);
+    }
+  });
+
+  el.tutorialStepPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const idx = Number(pill.dataset.tutorialGoto);
+      if (Number.isInteger(idx)) goToTutorialStep(idx);
+    });
+  });
+
+  // Touch swipe on tutorial deck for mobile (LINE in-app browser)
+  let touchStartX = 0;
+  let touchStartY = 0;
+  el.tutorialDeck?.addEventListener(
+    'touchstart',
+    (e) => {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true },
+  );
+  el.tutorialDeck?.addEventListener(
+    'touchend',
+    (e) => {
+      if (!appState.tutorialOpen || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) {
+          if (appState.tutorialStep < el.tutorialCards.length - 1) {
+            goToTutorialStep(appState.tutorialStep + 1);
+          }
+        } else if (appState.tutorialStep > 0) {
+          goToTutorialStep(appState.tutorialStep - 1);
+        }
+      }
+    },
+    { passive: true },
+  );
+
+  // Keyboard navigation while tutorial overlay is active
+  document.addEventListener('keydown', (e) => {
+    if (!appState.tutorialOpen) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (appState.tutorialStep < el.tutorialCards.length - 1) {
+        goToTutorialStep(appState.tutorialStep + 1);
+      }
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (appState.tutorialStep > 0) {
+        goToTutorialStep(appState.tutorialStep - 1);
+      }
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closeTutorial();
+    }
   });
 
   // Tabs

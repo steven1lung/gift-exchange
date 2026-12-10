@@ -1,5 +1,5 @@
 /* ==========================================================================
-   注音交換所 — Minimalist Black, White & Warm Beige Design System
+   禮物交換爽爽局 — Minimalist Black, White & Warm Beige Design System
    ========================================================================== */
 
 :root {
@@ -1629,3 +1629,924 @@ button:disabled {
     justify-content: flex-start;
   }
 }
+
+/* ==========================================================================
+   Topbar Guide Button
+   ========================================================================== */
+
+.btn-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-paper);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-guide:hover {
+  background: var(--bg-oat);
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.btn-guide:active {
+  transform: translateY(1px);
+}
+
+.btn-guide-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   Onboarding Animated Tutorial Card Deck
+   ========================================================================== */
+
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  padding: 20px 18px;
+  background: rgba(244, 240, 232, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow-y: auto;
+  animation: tutorialFadeIn 0.35s var(--ease-out);
+}
+
+.tutorial-overlay.is-closing {
+  animation: tutorialFadeOut 0.28s var(--ease-out) forwards;
+}
+
+@keyframes tutorialFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tutorialFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.tutorial-shell {
+  width: min(460px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tutorial-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tutorial-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tutorial-brand-mark {
+  width: 26px;
+  height: 26px;
+  font-size: 0.84rem;
+  border-radius: 6px;
+}
+
+.tutorial-brand-label {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.tutorial-skip-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.tutorial-skip-btn:hover {
+  color: var(--ink);
+  background: var(--bg-oat);
+}
+
+/* Progress Stepper */
+.tutorial-progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.tutorial-step-pill {
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--ink-faint);
+  transition: color 0.2s ease;
+}
+
+.tutorial-step-pill.is-done,
+.tutorial-step-pill.is-active {
+  color: var(--ink);
+}
+
+.tutorial-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.tutorial-step-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.tutorial-step-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.tutorial-step-pill.is-done .tutorial-step-bar::after,
+.tutorial-step-pill.is-active .tutorial-step-bar::after {
+  transform: scaleX(1);
+}
+
+/* Stacked Card Deck */
+.tutorial-deck {
+  position: relative;
+  min-height: 416px;
+  perspective: 1100px;
+  touch-action: pan-y;
+}
+
+.tutorial-deck-ghost {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  pointer-events: none;
+  transition: transform 0.38s var(--ease-out), opacity 0.38s var(--ease-out);
+}
+
+.tutorial-deck-ghost--mid {
+  transform: translateY(10px) scale(0.96);
+  opacity: 0.85;
+  z-index: 1;
+}
+
+.tutorial-deck-ghost--back {
+  transform: translateY(19px) scale(0.92);
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.tutorial-deck[data-step="2"] .tutorial-deck-ghost--back {
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+}
+
+.tutorial-deck[data-step="3"] .tutorial-deck-ghost--mid,
+.tutorial-deck[data-step="3"] .tutorial-deck-ghost--back {
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+}
+
+.tutorial-card {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.96);
+  visibility: hidden;
+}
+
+.tutorial-card.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  visibility: visible;
+  z-index: 4;
+}
+
+.tutorial-card.anim-enter-next {
+  visibility: visible;
+  z-index: 4;
+  animation: cardEnterNext 0.44s var(--ease-out) forwards;
+}
+
+.tutorial-card.anim-exit-next {
+  visibility: visible;
+  z-index: 5;
+  animation: cardExitNext 0.4s var(--ease-out) forwards;
+}
+
+.tutorial-card.anim-enter-prev {
+  visibility: visible;
+  z-index: 5;
+  animation: cardEnterPrev 0.44s var(--ease-out) forwards;
+}
+
+.tutorial-card.anim-exit-prev {
+  visibility: visible;
+  z-index: 3;
+  animation: cardExitPrev 0.4s var(--ease-out) forwards;
+}
+
+@keyframes cardEnterNext {
+  0% {
+    opacity: 0.5;
+    transform: translate3d(0, 16px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cardExitNext {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-56px, -8px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes cardEnterPrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-48px, -6px, 0) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes cardExitPrev {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+}
+
+/* Visual Stage (Top half of each card) */
+.tutorial-stage {
+  position: relative;
+  height: 204px;
+  background: var(--bg-oat);
+  border-bottom: 1px solid var(--line-subtle);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.tutorial-card-body {
+  flex: 1;
+  padding: 24px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tutorial-card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.tutorial-card-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.tutorial-card-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+/* ---- Stage 01: Secret Wish Card Animation ---- */
+.mini-wish-slip {
+  width: min(290px, 100%);
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-paper);
+}
+
+.mini-slip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mini-slip-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+
+.mini-budget-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-oat);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.tutorial-card.is-active .mini-budget-badge {
+  animation: budgetPop 3.6s var(--ease-out) infinite;
+}
+
+@keyframes budgetPop {
+  0%, 15%, 100% { transform: scale(1); }
+  22% { transform: scale(1.08); }
+  30% { transform: scale(1); }
+}
+
+.mini-gift-row {
+  position: relative;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--line-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.mini-gift-text {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.mini-secret-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  color: var(--bg-paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  transform: translateX(-102%);
+}
+
+.tutorial-card.is-active .mini-secret-veil {
+  animation: secretVeilSlide 3.6s var(--ease-out) infinite;
+}
+
+@keyframes secretVeilSlide {
+  0%, 22% { transform: translateX(-102%); }
+  36%, 78% { transform: translateX(0%); }
+  92%, 100% { transform: translateX(102%); }
+}
+
+.mini-lock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg-oat);
+}
+
+.mini-slip-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mini-slip-lines span {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-oat);
+}
+
+.mini-slip-lines span:first-child { width: 72%; }
+.mini-slip-lines span:last-child { width: 46%; }
+
+/* ---- Stage 02: Hanzi to Bopomofo Tile Morph Animation ---- */
+.stage-bopomofo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.morph-demo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.morph-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.morph-han {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.morph-arrow {
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  line-height: 1;
+}
+
+.morph-tile {
+  width: 46px;
+  height: 54px;
+  border-radius: 10px;
+  background: var(--bg-paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 4px 0 var(--bg-oat-deep);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tutorial-card.is-active .morph-tile {
+  animation: tileWaveBounce 2.8s var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * 0.16s);
+}
+
+@keyframes tileWaveBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    background: var(--bg-paper);
+    color: var(--ink);
+  }
+  18% {
+    transform: translateY(-7px) scale(1.06);
+    background: var(--ink);
+    color: var(--bg-paper);
+  }
+  36% {
+    transform: translateY(0) scale(1);
+    background: var(--bg-paper);
+    color: var(--ink);
+  }
+}
+
+.morph-caption {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(252, 251, 248, 0.75);
+  border: 1px solid var(--line);
+}
+
+/* ---- Stage 03: Shuffle & Secret Mission Envelope Animation ---- */
+.shuffle-scene {
+  position: relative;
+  width: 264px;
+  height: 146px;
+  display: grid;
+  place-items: center;
+}
+
+.shuffle-card {
+  position: absolute;
+  width: 112px;
+  height: 120px;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--ink-faint);
+}
+
+.shuffle-card--left {
+  left: 6px;
+  transform: rotate(-8deg);
+}
+
+.shuffle-card--right {
+  right: 6px;
+  transform: rotate(8deg);
+}
+
+.tutorial-card.is-active .shuffle-card--left {
+  animation: shuffleLeft 3.4s var(--ease-out) infinite;
+}
+
+.tutorial-card.is-active .shuffle-card--right {
+  animation: shuffleRight 3.4s var(--ease-out) infinite;
+}
+
+@keyframes shuffleLeft {
+  0%, 100% { transform: translateX(0) rotate(-8deg); }
+  50% { transform: translateX(-10px) rotate(-12deg); }
+}
+
+@keyframes shuffleRight {
+  0%, 100% { transform: translateX(0) rotate(8deg); }
+  50% { transform: translateX(10px) rotate(12deg); }
+}
+
+.shuffle-envelope {
+  position: relative;
+  z-index: 2;
+  width: 204px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: var(--bg-paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 12px 26px -14px rgba(22, 22, 20, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tutorial-card.is-active .shuffle-envelope {
+  animation: envelopeFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.shuffle-env-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shuffle-env-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+.shuffle-env-target {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.shuffle-env-tiles {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.shuffle-env-tiles span {
+  width: 34px;
+  height: 38px;
+  border-radius: 7px;
+  background: var(--bg-oat);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.shuffle-env-foot {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* ---- Stage 04: Party Reveal 3D Flip Animation ---- */
+.reveal-demo {
+  position: relative;
+  width: min(320px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.reveal-demo-clue {
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.reveal-demo-label {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.reveal-demo-tiles {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.reveal-demo-tiles span {
+  width: 26px;
+  height: 32px;
+  border-radius: 5px;
+  background: var(--bg-oat);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.reveal-demo-flip {
+  height: 92px;
+  perspective: 700px;
+}
+
+.reveal-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.tutorial-card.is-active .reveal-flip-inner {
+  animation: revealCardFlip 4.2s var(--ease-out) infinite;
+}
+
+@keyframes revealCardFlip {
+  0%, 24% { transform: rotateY(0deg); }
+  44%, 78% { transform: rotateY(180deg); }
+  94%, 100% { transform: rotateY(360deg); }
+}
+
+.reveal-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px;
+}
+
+.reveal-flip-front {
+  background: var(--bg-paper);
+  border: 1.5px dashed var(--ink-muted);
+}
+
+.reveal-q-mark {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.reveal-q-sub {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.reveal-flip-back {
+  background: var(--ink);
+  color: var(--bg-paper);
+  border: 1.5px solid var(--ink);
+  transform: rotateY(180deg);
+}
+
+.reveal-ans-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--bg-oat-deep);
+}
+
+.reveal-ans-text {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.reveal-spark {
+  position: absolute;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reveal-spark--1 { top: -10px; right: 8px; }
+.reveal-spark--2 { bottom: -8px; right: 44%; font-size: 0.75rem; }
+.reveal-spark--3 { top: 8px; right: -10px; font-size: 0.7rem; }
+
+.tutorial-card.is-active .reveal-spark {
+  animation: sparkTwinkle 4.2s ease-in-out infinite;
+}
+
+.tutorial-card.is-active .reveal-spark--2 { animation-delay: 0.15s; }
+.tutorial-card.is-active .reveal-spark--3 { animation-delay: 0.28s; }
+
+@keyframes sparkTwinkle {
+  0%, 36%, 84%, 100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+  52%, 72% {
+    opacity: 0.85;
+    transform: scale(1.1) rotate(20deg);
+  }
+}
+
+/* Deck Navigation Footer */
+.tutorial-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tutorial-nav-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+}
+
+.tutorial-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.tutorial-hint {
+  margin: -4px 0 0;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 600px) {
+  .btn-guide {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 0.72rem;
+    gap: 5px;
+  }
+
+  .btn-guide-icon {
+    width: 14px;
+    height: 14px;
+    font-size: 0.62rem;
+  }
+
+  .tutorial-deck {
+    min-height: 396px;
+  }
+
+  .tutorial-stage {
+    height: 184px;
+    padding: 16px;
+  }
+
+  .tutorial-card-body {
+    padding: 20px 20px 22px;
+  }
+
+  .tutorial-card-title {
+    font-size: 1.18rem;
+  }
+
+  .tutorial-card-desc {
+    font-size: 0.86rem;
+  }
+
+  .morph-demo {
+    gap: 8px;
+  }
+
+  .morph-tile {
+    width: 40px;
+    height: 48px;
+    font-size: 1.24rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-overlay,
+  .tutorial-card,
+  .tutorial-card * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
