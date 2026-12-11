@@ -3,6 +3,8 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  initStore,
+  getStorageMode,
   readState,
   mutateState,
   createDerangement,
@@ -72,7 +74,7 @@ function requireAdminAuth(req, res, next) {
 
 // Health check for cloud platforms (Render, Railway, Zeabur, Fly.io)
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
+  res.json({ ok: true, storage: getStorageMode() });
 });
 
 // Verify entrance passcode (UTF-8 JSON body -> ASCII hex token)
@@ -336,6 +338,7 @@ app.get('/api/admin/status', requireAdminAuth, async (_req, res, next) => {
   try {
     const state = await readState();
     res.json({
+      storage: getStorageMode(),
       event: sanitizePublicEvent(state.event),
       participantCount: state.participants.length,
       participants: state.participants.map((p) => ({
@@ -503,5 +506,12 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Bopomofo Gift Exchange server listening on http://localhost:${PORT}`);
+  console.log(`Gift Exchange server listening on http://localhost:${PORT} (storage: ${getStorageMode()})`);
+  initStore()
+    .then(() => {
+      console.log(`Storage initialized successfully (${getStorageMode()})`);
+    })
+    .catch((err) => {
+      console.error(`[Storage Init Warning] ${err.message}`);
+    });
 });
