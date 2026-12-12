@@ -352,6 +352,24 @@ app.get('/api/admin/status', requireAdminAuth, async (_req, res, next) => {
   }
 });
 
+// Admin-only clue check — returns ONLY name & bopomofo, NEVER giftName or assignments
+app.get('/api/admin/clues', requireAdminAuth, async (_req, res, next) => {
+  try {
+    const state = await readState();
+    res.json({
+      storage: getStorageMode(),
+      status: state.event.status,
+      participantCount: state.participants.length,
+      clues: state.participants.map((p) => ({
+        name: p.name,
+        bopomofo: p.bopomofo,
+      })),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.put('/api/admin/settings', requireAdminAuth, async (req, res, next) => {
   try {
     const updated = await mutateState((state) => {
